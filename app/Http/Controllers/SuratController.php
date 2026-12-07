@@ -37,6 +37,9 @@ class SuratController extends Controller
                   ->orWhere(function ($nq) use ($search) {
                       $nq->whereNomorSuratLike($search);
                   })
+                  ->orWhere(function ($tq) use ($search) {
+                      $tq->whereTanggalLike($search);
+                  })
                   ->orWhereHas('pegawai', function ($pq) use ($search) {
                       $pq->where('nama', 'like', "%{$search}%");
                   })
@@ -497,6 +500,9 @@ class SuratController extends Controller
                       ->orWhere('no_folder', 'like', "%{$q}%")
                       ->orWhere(function ($nq) use ($q) {
                           $nq->whereNomorSuratLike($q);
+                      })
+                      ->orWhere(function ($tq) use ($q) {
+                          $tq->whereTanggalLike($q);
                       })
                       ->orWhereHas('pegawai', function ($pq) use ($q) {
                           $pq->where('nama', 'like', "%{$q}%")

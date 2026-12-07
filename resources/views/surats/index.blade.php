@@ -135,8 +135,8 @@
 
     .agenda-filter-search {
         position: relative;
-        flex: 1 1 210px;
-        max-width: 310px;
+        flex: 1 1 240px;
+        max-width: 380px;
     }
 
     .agenda-filter-search .filter-search-icon {
@@ -151,11 +151,6 @@
 
     .agenda-filter-search input {
         padding-left: 32px;
-    }
-
-    .agenda-filter-date {
-        width: 146px;
-        flex-shrink: 0;
     }
 
     .btn-filter-modern {
@@ -202,14 +197,11 @@
             font-size: 0.73rem;
         }
         .agenda-filter-controls {
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
         .agenda-filter-search {
-            flex: 1 1 100%;
-        }
-        .agenda-filter-date {
             flex: 1 1 auto;
-            width: auto;
+            max-width: none;
         }
     }
 
@@ -556,29 +548,18 @@
                             type="text"
                             name="search"
                             class="form-control"
-                            placeholder="Cari nomor, kode, atau hal..."
+                            placeholder="Cari nomor, tanggal, kode, atau hal..."
                             value="{{ request('search') }}"
                         >
                     </div>
 
-                    <div class="agenda-filter-date">
-                        <input
-                            type="date"
-                            name="tanggal_surat"
-                            class="form-control"
-                            value="{{ request('tanggal_surat') }}"
-                            onchange="this.form.submit()"
-                            title="Filter Tanggal Surat"
-                        >
-                    </div>
-
                     <button type="submit" class="btn-filter-modern" title="Terapkan Filter">
-                        <i class="bi bi-sliders2"></i>
-                        <span>Filter</span>
+                        <i class="bi bi-search"></i>
+                        <span>Cari</span>
                     </button>
 
                     @if($hasActiveFilter)
-                        <a href="{{ $activeJenis ? route('surats.index', ['jenis_surat' => $activeJenis]) : route('surats.index') }}" class="btn btn-sm btn-light border d-inline-flex align-items-center justify-content-center text-danger" style="height: 35px; width: 35px; border-radius: 9px; flex-shrink: 0;" title="Reset Filter">
+                        <a href="{{ $activeJenis ? route('surats.index', ['jenis_surat' => $activeJenis]) : route('surats.index') }}" class="btn btn-sm btn-light border d-inline-flex align-items-center justify-content-center text-danger" style="height: 35px; width: 35px; border-radius: 9px; flex-shrink: 0;" title="Reset Pencarian">
                             <i class="bi bi-x-lg" style="font-size: 0.74rem;"></i>
                         </a>
                     @endif

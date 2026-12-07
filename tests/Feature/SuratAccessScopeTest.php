@@ -415,6 +415,14 @@ class SuratAccessScopeTest extends TestCase
             ->assertOk()
             ->assertSee('14 Oktober 2025');
 
+        // Unified search box matches dates in DD/MM/YYYY, Indonesian text, and ISO formats
+        foreach (['14/10/2025', '14 Oktober 2025', 'Oktober 2025', '2025-10-14'] as $dateQuery) {
+            $this->actingAs($this->admin)
+                ->get(route('surats.index', ['search' => $dateQuery]))
+                ->assertOk()
+                ->assertViewHas('surats', fn ($surats) => $surats->count() === 1 && $surats->first()->id === $this->suratA1->id);
+        }
+
         $this->actingAs($this->admin)
             ->get(route('surats.cetak-lembar', $this->suratA1))
             ->assertOk()

@@ -136,6 +136,120 @@ class Surat extends Model
     }
 
     /**
+     * Cari tanggal surat dengan berbagai format umum:
+     * - ISO: "2026-11-24" atau "2026-11"
+     * - DD/MM/YYYY atau DD-MM-YYYY: "24/11/2026", "1/1/2026"
+     * - Bulan Indonesia: "01 November 2026", "1 Nov 2026", "November 2026", "November"
+     * - Tahun 4 digit: "2026"
+     */
+    public function scopeWhereTanggalLike(Builder $query, string $term): Builder
+    {
+        $term = trim(preg_replace('/\s+/', ' ', $term));
+        if ($term === '') {
+            return $query;
+        }
+
+        $monthsMap = [
+            'januari' => 1, 'jan' => 1,
+            'februari' => 2, 'feb' => 2, 'pebruari' => 2,
+            'maret' => 3, 'mar' => 3,
+            'april' => 4, 'apr' => 4,
+            'mei' => 5,
+            'juni' => 6, 'jun' => 6,
+            'juli' => 7, 'jul' => 7,
+            'agustus' => 8, 'agu' => 8, 'agt' => 8,
+            'september' => 9, 'sep' => 9,
+            'oktober' => 10, 'okt' => 10,
+            'november' => 11, 'nov' => 11,
+            'desember' => 12, 'des' => 12,
+        ];
+
+        $lower = mb_strtolower($term);
+
+        return $query->where(function (Builder $q) use ($term, $lower, $monthsMap) {
+            $q->where('tanggal_surat', 'like', "%{$term}%");
+
+            // 1. DD/MM/YYYY atau DD-MM-YYYY
+            if (preg_match('/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/', $term, $m)) {
+                $day = (int) $m[1];
+                $month = (int) $m[2];
+                $year = (int) $m[3];
+                if (checkdate($month, $day, $year)) {
+                    $q->orWhereDate('tanggal_surat', sprintf('%04d-%02d-%02d', $year, $month, $day));
+                }
+                return;
+            }
+
+            // 2. DD/MM atau MM/YYYY
+            if (preg_match('/^(\d{1,2})[\/\-](\d{4})$/', $term, $m)) {
+                $month = (int) $m[1];
+                $year = (int) $m[2];
+                if ($month >= 1 && $month <= 12) {
+                    $q->orWhere(function (Builder $mq) use ($month, $year) {
+                        $mq->whereMonth('tanggal_surat', $month)->whereYear('tanggal_surat', $year);
+                    });
+                }
+                return;
+            }
+
+            // 3. YYYY-MM-DD
+            if (preg_match('/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/', $term, $m)) {
+                $year = (int) $m[1];
+                $month = (int) $m[2];
+                $day = (int) $m[3];
+                if (checkdate($month, $day, $year)) {
+                    $q->orWhereDate('tanggal_surat', sprintf('%04d-%02d-%02d', $year, $month, $day));
+                }
+                return;
+            }
+
+            // 4. Tahun 4 digit saja (1900-2099)
+            if (preg_match('/^(19|20)\d{2}$/', $term)) {
+                $q->orWhereYear('tanggal_surat', (int) $term);
+                return;
+            }
+
+            // 5. "01 November 2026" atau "1 Nov 2026"
+            if (preg_match('/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/', $lower, $m) && isset($monthsMap[$m[2]])) {
+                $day = (int) $m[1];
+                $month = $monthsMap[$m[2]];
+                $year = (int) $m[3];
+                if (checkdate($month, $day, $year)) {
+                    $q->orWhereDate('tanggal_surat', sprintf('%04d-%02d-%02d', $year, $month, $day));
+                }
+                return;
+            }
+
+            // 6. "01 November" atau "1 Nov"
+            if (preg_match('/^(\d{1,2})\s+([a-z]+)$/', $lower, $m) && isset($monthsMap[$m[2]])) {
+                $day = (int) $m[1];
+                $month = $monthsMap[$m[2]];
+                if ($day >= 1 && $day <= 31) {
+                    $q->orWhere(function (Builder $mq) use ($day, $month) {
+                        $mq->whereDay('tanggal_surat', $day)->whereMonth('tanggal_surat', $month);
+                    });
+                }
+                return;
+            }
+
+            // 7. "November 2026" atau "Nov 2026"
+            if (preg_match('/^([a-z]+)\s+(\d{4})$/', $lower, $m) && isset($monthsMap[$m[1]])) {
+                $month = $monthsMap[$m[1]];
+                $year = (int) $m[2];
+                $q->orWhere(function (Builder $mq) use ($month, $year) {
+                    $mq->whereMonth('tanggal_surat', $month)->whereYear('tanggal_surat', $year);
+                });
+                return;
+            }
+
+            // 8. Nama bulan saja ("November", "Januari", "Okt")
+            if (isset($monthsMap[$lower])) {
+                $q->orWhereMonth('tanggal_surat', $monthsMap[$lower]);
+            }
+        });
+    }
+
+    /**
      * Batasi query surat berdasarkan user yang login.
      * Admin dan Petugas Arsip melihat semua surat; role lain hanya melihat surat miliknya.
      */
