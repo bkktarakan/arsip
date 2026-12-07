@@ -1,5 +1,5 @@
 <div class="card border-0 card-accent-green">
-    <div class="card-body p-4 p-md-5">
+    <div class="card-body p-3 p-md-4 p-lg-5">
 
         <!-- 1. Identitas & Klasifikasi Surat -->
         <div class="mb-4">

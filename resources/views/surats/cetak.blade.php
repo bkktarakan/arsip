@@ -68,26 +68,13 @@
             text-align: center;
         }
 
-        .kop-surat h4 {
-            margin: 0;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .kop-surat h3 {
-            margin: 2px 0;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
-
-        .kop-surat p {
-            margin: 2px 0 0;
-            font-size: 10px;
-            color: #475569;
+        .kop-surat-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: 84px;
+            width: auto;
+            object-fit: contain;
         }
 
         .document-title {
@@ -192,14 +179,7 @@
     </div>
 
     <div class="sheet">
-        <!-- Official Header -->
-        <div class="kop-surat">
-            <h4>Kementerian Kesehatan Republik Indonesia</h4>
-            <h3>Balai Kekarantinaan Kesehatan Kelas I Tarakan</h3>
-            <p>Jalan Kusuma Bangsa, Kota Tarakan, Kalimantan Utara | Sistem Manajemen Agenda & Arsip</p>
-        </div>
-
-        <div class="document-title">
+        <div class="document-title" style="margin-top: 0;">
             <h2>Buku Register Agenda Surat & Kearsipan</h2>
             <div class="meta">
                 Jenis: <strong>{{ $request->jenis_surat ?: 'Semua (Masuk & Keluar)' }}</strong> | 
@@ -214,35 +194,23 @@
         <table class="register-table">
             <thead>
                 <tr>
-                    <th style="width: 25px;">No</th>
-                    <th style="width: 45px;">No Berkas</th>
-                    <th style="width: 70px;">Tanggal Surat</th>
-                    <th style="width: 45px;">Jenis</th>
-                    <th style="width: 90px;">Wilayah Kerja</th>
-                    <th style="width: 110px;">Pencipta / Pengirim</th>
-                    <th style="width: 55px;">Kode Klas.</th>
-                    <th>Indeks Berkas & Isi Ringkas</th>
-                    <th style="width: 80px;">Lokasi Arsip</th>
-                    <th style="width: 30px;">Hal</th>
-                    <th style="width: 50px;">Sifat</th>
+                    <th style="width: 58px;">Nomor Agenda</th>
+                    <th style="width: 72px;">Tanggal Surat</th>
+                    <th style="width: 78px;">Kode Klasifikasi</th>
+                    <th>Indeks Berkas &amp; Isi Ringkas</th>
+                    <th style="width: 95px;">Lokasi Arsip</th>
+                    <th style="width: 32px;">Hal</th>
+                    <th style="width: 52px;">Sifat</th>
+                    <th style="width: 48px;">Jenis</th>
+                    <th style="width: 95px;">Wilayah Kerja</th>
+                    <th style="width: 115px;">Pencipta / Pengirim</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($surats as $index => $surat)
                     <tr>
-                        <td style="text-align: center;">{{ $index + 1 }}</td>
-                        <td style="text-align: center; font-weight: bold;">{{ $surat->nomor_surat }}</td>
+                        <td style="text-align: center; font-weight: bold;">{{ $surat->no_berkas }}</td>
                         <td style="text-align: center;">{{ $surat->tanggal_surat->format('d/m/Y') }}</td>
-                        <td style="text-align: center;">
-                            <span class="badge-print">{{ $surat->jenis_surat }}</span>
-                        </td>
-                        <td>{{ $surat->wilayahKerja->nama }}</td>
-                        <td>
-                            <strong>{{ $surat->pegawai->nama ?? '-' }}</strong>
-                            @if($surat->pegawai?->jabatan)
-                                <br><small style="color: #64748b;">{{ $surat->pegawai->jabatan }}</small>
-                            @endif
-                        </td>
                         <td style="text-align: center;">
                             <strong>{{ $surat->kodeKlasifikasi->kode }}</strong>
                         </td>
@@ -258,10 +226,20 @@
                         </td>
                         <td style="text-align: center;">{{ $surat->jumlah_hal }}</td>
                         <td style="text-align: center;">{{ $surat->sifat_surat }}</td>
+                        <td style="text-align: center;">
+                            <span class="badge-print">{{ $surat->jenis_surat }}</span>
+                        </td>
+                        <td>{{ $surat->wilayahKerja->nama }}</td>
+                        <td>
+                            <strong>{{ $surat->pegawai->nama ?? '-' }}</strong>
+                            @if($surat->pegawai?->jabatan)
+                                <br><small style="color: #64748b;">{{ $surat->pegawai->jabatan }}</small>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="11" style="text-align: center; padding: 20px;">Tidak ada data surat untuk kriteria cetak ini.</td>
+                        <td colspan="10" style="text-align: center; padding: 20px;">Tidak ada data surat untuk kriteria cetak ini.</td>
                     </tr>
                 @endforelse
             </tbody>

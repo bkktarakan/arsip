@@ -24,4 +24,9 @@ class Pegawai extends Model
     {
         return $this->hasMany(Surat::class);
     }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
 }

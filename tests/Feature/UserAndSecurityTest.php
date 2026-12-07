@@ -132,6 +132,60 @@ class UserAndSecurityTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $created->id]);
     }
 
+    public function test_unified_pegawai_and_user_creation_and_sync(): void
+    {
+        $wilker = WilayahKerja::first();
+
+        // Creating user with pegawai profile fields auto-creates linked Pegawai
+        $this->actingAs($this->admin)
+            ->post(route('users.store'), [
+                'sync_pegawai' => 1,
+                'name' => 'Andi Pratama, SKM',
+                'nip' => '199205142020121004',
+                'jabatan' => 'Sanitarian Ahli Pertama',
+                'wilayah_kerja_id' => $wilker->id,
+                'username' => 'andi_pratama',
+                'email' => 'andi@bkk-tarakan.go.id',
+                'password' => 'andi123',
+                'password_confirmation' => 'andi123',
+                'role' => 'pegawai',
+            ])
+            ->assertRedirect(route('users.index'))
+            ->assertSessionHas('success');
+
+        $andiUser = User::with('pegawai')->where('username', 'andi_pratama')->first();
+        $this->assertNotNull($andiUser);
+        $this->assertNotNull($andiUser->pegawai);
+        $this->assertEquals('Andi Pratama, SKM', $andiUser->pegawai->nama);
+        $this->assertEquals('199205142020121004', $andiUser->pegawai->nip);
+        $this->assertEquals('Sanitarian Ahli Pertama', $andiUser->pegawai->jabatan);
+        $this->assertEquals($wilker->id, $andiUser->pegawai->wilayah_kerja_id);
+
+        // Updating via unified form syncs both User and Pegawai
+        $this->actingAs($this->admin)
+            ->put(route('users.update', $andiUser), [
+                'sync_pegawai' => 1,
+                'name' => 'Andi Pratama, M.Kes',
+                'nip' => '199205142020121004',
+                'jabatan' => 'Sanitarian Ahli Muda',
+                'wilayah_kerja_id' => $wilker->id,
+                'username' => 'andi_pratama',
+                'email' => 'andi@bkk-tarakan.go.id',
+                'role' => 'pegawai',
+            ])
+            ->assertRedirect(route('users.index'))
+            ->assertSessionHas('success');
+
+        $andiUser->refresh()->load('pegawai');
+        $this->assertEquals('Andi Pratama, M.Kes', $andiUser->pegawai->nama);
+        $this->assertEquals('Sanitarian Ahli Muda', $andiUser->pegawai->jabatan);
+
+        // Legacy /pegawai route redirects cleanly to unified page
+        $this->actingAs($this->admin)
+            ->get(route('pegawai.index'))
+            ->assertRedirect(route('users.index'));
+    }
+
     public function test_non_admin_cannot_access_user_management(): void
     {
         foreach ([$this->pegawaiUser, $this->petugasArsip] as $nonAdmin) {

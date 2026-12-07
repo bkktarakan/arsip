@@ -69,26 +69,13 @@
             text-align: center;
         }
 
-        .kop-surat h4 {
-            margin: 0;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .kop-surat h3 {
-            margin: 2px 0;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
-
-        .kop-surat p {
-            margin: 2px 0 0;
-            font-size: 10px;
-            color: #475569;
+        .kop-surat-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: 84px;
+            width: auto;
+            object-fit: contain;
         }
 
         .document-title {
@@ -193,16 +180,8 @@
 
     <div class="sheet">
 
-        <!-- Kop Surat -->
-        <div class="kop-surat">
-            <h4>Kementerian Kesehatan Republik Indonesia</h4>
-            <h3>Direktorat Jenderal Pencegahan dan Pengendalian Penyakit</h3>
-            <h3>Balai Kekarantinaan Kesehatan Kelas I Tarakan</h3>
-            <p>Jalan Yos Sudarso No. 04, Lingkas Ujung, Tarakan, Kalimantan Utara 77126 &bull; Telp/Fax: (0551) 21156 &bull; Email: bkk.tarakan@kemkes.go.id</p>
-        </div>
-
         <!-- Judul Laporan -->
-        <div class="document-title">
+        <div class="document-title" style="margin-top: 0;">
             <h2>Rekapitulasi Berkas Arsip Surat Berdasarkan Kode Klasifikasi</h2>
             <div class="meta">
                 Unit / Wilayah: <strong>{{ $selectedWilker ? $selectedWilker->nama : 'Seluruh Wilayah Kerja & Kantor Induk' }}</strong>

@@ -22,26 +22,7 @@ class PegawaiController extends Controller
             return $redirect;
         }
 
-        $query = Pegawai::with('wilayahKerja')->withCount('surats');
-
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('nip', 'like', "%{$search}%")
-                  ->orWhere('jabatan', 'like', "%{$search}%");
-            });
-        }
-
-        if ($request->filled('wilayah_kerja_id')) {
-            $query->where('wilayah_kerja_id', $request->wilayah_kerja_id);
-        }
-
-        $pegawais = $query->orderBy('nama')->paginate(15)->withQueryString();
-        $wilayahKerjas = WilayahKerja::orderBy('nama')->get();
-        $totalPegawai = Pegawai::count();
-
-        return view('pegawai.index', compact('pegawais', 'wilayahKerjas', 'totalPegawai'));
+        return redirect()->route('users.index', $request->only(['search', 'wilayah_kerja_id']));
     }
 
     public function create()
@@ -50,9 +31,7 @@ class PegawaiController extends Controller
             return $redirect;
         }
 
-        $wilayahKerjas = WilayahKerja::orderBy('nama')->get();
-
-        return view('pegawai.create', compact('wilayahKerjas'));
+        return redirect()->route('users.create');
     }
 
     public function store(Request $request)
@@ -108,8 +87,12 @@ class PegawaiController extends Controller
             return $redirect;
         }
 
+        if ($pegawai->surats()->exists()) {
+            return redirect()->route('users.index')->with('error', 'Data pegawai tidak dapat dihapus karena masih terkait dengan arsip surat.');
+        }
+
         $pegawai->delete();
 
-        return redirect()->route('pegawai.index')->with('success', 'Data pegawai berhasil dihapus.');
+        return redirect()->route('users.index')->with('success', 'Data pegawai berhasil dihapus.');
     }
 }

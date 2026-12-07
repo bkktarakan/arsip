@@ -98,8 +98,8 @@
 
                     <!-- Detailed Metadata Table -->
                     <h6 class="fw-bold text-slate-800 small text-uppercase mb-3">Rincian Arsip</h6>
-                    <div class="table-responsive">
-                        <table class="table table-sm table-bordered align-middle mb-0 small">
+                    <div class="table-responsive kardus-table-shell">
+                        <table class="table table-sm table-bordered align-middle mb-0 small meta-kv-table">
                             <tbody>
                                 <tr>
                                     <th class="bg-light text-muted w-25">Wilayah Kerja</th>

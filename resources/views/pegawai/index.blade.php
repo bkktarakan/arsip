@@ -43,8 +43,8 @@
                 </div>
             </form>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" style="min-width: 750px;">
+        <div class="table-responsive mobile-card-table-wrap">
+            <table class="table table-hover align-middle mb-0 mobile-card-table" style="width: 100%;">
                 <thead>
                     <tr>
                         <th class="text-center" style="width: 50px;">No</th>
@@ -59,10 +59,10 @@
                 <tbody>
                     @forelse($pegawais as $index => $pegawai)
                         <tr>
-                            <td class="text-center text-muted small fw-semibold">
+                            <td class="text-center text-muted small fw-semibold cell-hide-mobile">
                                 {{ $pegawais->firstItem() + $index }}
                             </td>
-                            <td>
+                            <td class="cell-primary-mobile">
                                 @php
                                     $avIdx = abs(crc32($pegawai->nama)) % 5;
                                 @endphp
@@ -75,7 +75,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td data-label="NIP">
                                 @if($pegawai->nip)
                                     <span class="badge badge-muted-soft fw-medium" style="font-family: var(--code-font);">
                                         {{ $pegawai->nip }}
@@ -84,10 +84,10 @@
                                     <span class="text-muted small">-</span>
                                 @endif
                             </td>
-                            <td>
+                            <td data-label="Jabatan">
                                 <span class="text-dark small">{{ $pegawai->jabatan ?: '-' }}</span>
                             </td>
-                            <td>
+                            <td data-label="Wilker">
                                 @if($pegawai->wilayahKerja)
                                     <span class="badge badge-steel-soft">
                                         <i class="bi bi-geo-alt text-navy me-1"></i> {{ $pegawai->wilayahKerja->nama }}
@@ -96,12 +96,12 @@
                                     <span class="text-muted small">-</span>
                                 @endif
                             </td>
-                            <td class="text-center">
+                            <td class="text-center" data-label="Arsip">
                                 <a href="{{ route('surats.index', ['search' => $pegawai->nama]) }}" class="badge badge-navy-soft text-decoration-none">
                                     <i class="bi bi-envelope me-1"></i> {{ $pegawai->surats_count }} arsip
                                 </a>
                             </td>
-                            <td class="text-end">
+                            <td class="text-end" data-label="Aksi">
                                 <div class="d-inline-flex align-items-center gap-1">
                                     <a href="{{ route('pegawai.edit', $pegawai) }}" class="action-icon-btn edit" title="Edit">
                                         <i class="bi bi-pencil-square"></i>
@@ -118,7 +118,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
+                            <td colspan="7" class="text-center py-5 text-muted cell-empty-mobile">
                                 Belum ada data pegawai ditemukan.
                             </td>
                         </tr>
@@ -127,7 +127,7 @@
             </table>
         </div>
 
-        <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center py-3 px-4">
+        <div class="card-footer bg-white border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 py-3 px-4">
             <small class="text-muted">Total: <strong>{{ $pegawais->total() }}</strong> pegawai terdaftar</small>
             <div>{{ $pegawais->links() }}</div>
         </div>

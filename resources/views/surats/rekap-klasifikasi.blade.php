@@ -155,26 +155,37 @@
     </div>
 
     <!-- Rekapitulasi Table Card -->
-    <div class="card border-0 card-accent-colorful overflow-hidden">
-        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
-            <div>
-                <h6 class="fw-bold mb-0 text-navy">Tabel Rekapitulasi per Kode Klasifikasi</h6>
+    <div class="card border-0 card-accent-colorful kardus-surface-card">
+        <div class="card-body p-3 p-xl-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0 text-navy" style="font-size: 1.05rem;">Tabel Rekapitulasi per Kode Klasifikasi</h6>
+                <span class="badge badge-keluar px-2.5 py-1" style="font-size: 0.72rem;">{{ count($rekapData) }} klasifikasi terdata</span>
             </div>
-            <span class="badge badge-steel-soft px-2 py-1" style="font-size: 0.74rem;">{{ count($rekapData) }} klasifikasi terdata</span>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-hover table-header-fresh align-middle mb-0" style="min-width: 820px;">
+            <!-- Desktop Table (>= 992px) -->
+            <div class="d-none d-lg-block table-responsive kardus-table-shell">
+                <table class="table table-hover table-header-fresh align-middle mb-0 kardus-table-fixed" style="width: 100%;">
+                <colgroup>
+                    <col style="width: 46px;">
+                    <col style="width: 104px;">
+                    <col>
+                    <col style="width: 72px;">
+                    <col style="width: 72px;">
+                    <col style="width: 74px;">
+                    <col style="width: 72px;">
+                    <col style="width: 126px;">
+                    <col style="width: 114px;">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th style="width: 52px;" class="text-center">No</th>
-                        <th style="width: 145px;">Kode Klasifikasi</th>
+                        <th class="text-center">No</th>
+                        <th>Kode</th>
                         <th>Uraian / Pokok Masalah</th>
-                        <th class="text-center" style="width: 90px;">Masuk</th>
-                        <th class="text-center" style="width: 90px;">Keluar</th>
-                        <th class="text-center" style="width: 110px;">Total Berkas</th>
-                        <th class="text-center" style="width: 95px;">Fisik (Lbr)</th>
-                        <th style="width: 145px;">Proporsi</th>
-                        <th class="text-end pe-4" style="width: 130px;">Rincian</th>
+                        <th class="text-center">Masuk</th>
+                        <th class="text-center">Keluar</th>
+                        <th class="text-center">Total</th>
+                        <th class="text-center">Fisik</th>
+                        <th>Proporsi</th>
+                        <th class="text-center">Rincian</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -220,9 +231,9 @@
                                     <small class="fw-semibold text-end" style="font-size: 0.73rem; width: 40px; color: var(--text-secondary); font-family: var(--code-font);">{{ $persen }}%</small>
                                 </div>
                             </td>
-                            <td class="text-end pe-4">
+                            <td class="text-center">
                                 @if($item->total_surat > 0)
-                                    <button class="btn btn-light btn-sm py-1 px-2 border d-inline-flex align-items-center gap-1 text-nowrap" type="button" data-bs-toggle="collapse" data-bs-target="#rincian-{{ $item->id }}" aria-expanded="false" title="Tampilkan / Sembunyikan Rincian Berkas" style="font-size: 0.76rem;">
+                                    <button class="btn btn-light btn-sm py-1 px-2 border d-inline-flex align-items-center gap-1 text-nowrap" type="button" data-bs-toggle="collapse" data-bs-target="#rincian-{{ $item->id }}" aria-expanded="false" title="Tampilkan / Sembunyikan Rincian Berkas" style="font-size: 0.75rem;">
                                         <i class="bi bi-chevron-down"></i>
                                         <span>{{ $item->total_surat }} Berkas</span>
                                     </button>
@@ -244,35 +255,41 @@
                                                 <i class="bi bi-arrow-right"></i>
                                             </a>
                                         </div>
-                                        <div class="table-responsive">
-                                            <table class="table table-sm table-hover align-middle mb-0 small">
+                                        <div class="table-responsive kardus-table-shell">
+                                            <table class="table table-sm table-hover align-middle mb-0 small kardus-table-fixed" style="width: 100%;">
+                                                <colgroup>
+                                                    <col style="width: 114px;">
+                                                    <col style="width: 98px;">
+                                                    <col>
+                                                    <col style="width: 22%;">
+                                                    <col style="width: 92px;">
+                                                    <col style="width: 62px;">
+                                                </colgroup>
                                                 <thead>
                                                     <tr>
-                                                        <th style="width: 195px;">Nomor Surat</th>
-                                                        <th style="width: 105px;">Tanggal</th>
-                                                        <th>Indeks / Perihal</th>
-                                                        <th style="width: 170px;">Pengirim</th>
-                                                        <th style="width: 160px;">Wilker</th>
-                                                        <th class="text-center" style="width: 120px;">Jenis</th>
-                                                        <th class="text-end" style="width: 60px;">Aksi</th>
+                                                        <th class="text-center">Nomor Agenda</th>
+                                                        <th>Tanggal</th>
+                                                        <th>Perihal</th>
+                                                        <th>Petugas</th>
+                                                        <th class="text-center">Jenis</th>
+                                                        <th class="text-center">Aksi</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @foreach($item->surats as $surat)
                                                         <tr>
-                                                            <td class="text-nowrap">
-                                                                <span class="fw-bold text-navy" style="font-family: var(--code-font); font-size: 0.76rem;">
-                                                                    {{ $surat->nomor_surat }}
+                                                            <td class="text-center text-nowrap">
+                                                                <span class="d-inline-flex align-items-center justify-content-center fw-bold" style="min-width: 32px; height: 26px; padding: 0 9px; border-radius: 7px; background: #eef2ff; color: #3730a3; border: 1px solid #dbe4ff; font-size: 0.76rem;" title="{{ $surat->nomor_surat }}">
+                                                                    {{ $surat->no_berkas }}
                                                                 </span>
                                                             </td>
                                                             <td class="text-nowrap text-muted">{{ $surat->tanggal_surat->format('d/m/Y') }}</td>
                                                             <td>
-                                                                <a href="{{ route('surats.show', $surat) }}" class="text-decoration-none text-navy fw-medium d-block text-truncate" style="max-width: 280px;" title="{{ $surat->indeks_berkas }}">
+                                                                <a href="{{ route('surats.show', $surat) }}" class="text-decoration-none text-navy fw-medium d-block text-truncate" title="{{ $surat->indeks_berkas }}">
                                                                     {{ $surat->indeks_berkas }}
                                                                 </a>
                                                             </td>
-                                                            <td class="text-truncate" style="max-width: 160px;">{{ $surat->pegawai->nama ?? '-' }}</td>
-                                                            <td class="text-truncate text-muted" style="max-width: 150px;">{{ $surat->wilayahKerja->nama }}</td>
+                                                            <td class="text-truncate" title="{{ $surat->pegawai->nama ?? '-' }}">{{ $surat->pegawai->nama ?? '-' }}</td>
                                                             <td class="text-center text-nowrap">
                                                                 @if($surat->jenis_surat == 'Masuk')
                                                                     <span class="badge badge-masuk" style="font-size: 0.66rem; padding: 3px 8px;">MASUK</span>
@@ -280,7 +297,7 @@
                                                                     <span class="badge badge-keluar" style="font-size: 0.66rem; padding: 3px 8px;">KELUAR</span>
                                                                 @endif
                                                             </td>
-                                                            <td class="text-end">
+                                                            <td class="text-center">
                                                                 <a href="{{ route('surats.show', $surat) }}" class="action-icon-btn" title="Detail">
                                                                     <i class="bi bi-eye"></i>
                                                                 </a>
@@ -316,6 +333,104 @@
                     </tfoot>
                 @endif
             </table>
+            </div>
+
+            <!-- Mobile & Tablet Responsive Cards (< 992px) -->
+            <div class="d-lg-none d-flex flex-column gap-3">
+                @forelse($rekapData as $item)
+                    @php
+                        $persen = $grandTotalSurat > 0 ? round(($item->total_surat / $grandTotalSurat) * 100, 1) : 0;
+                    @endphp
+                    <div class="border rounded-4 bg-white overflow-hidden" style="border-color: #e6ecf5 !important; box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);">
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; font-size: 0.76rem; font-weight: 700; padding: 4px 9px; border-radius: 7px;">
+                                    {{ $item->kode }}
+                                </span>
+                                <span class="small fw-bold text-navy">{{ $persen }}%</span>
+                            </div>
+                            <div class="fw-semibold text-navy small mb-2.5" style="line-height: 1.4;">{{ $item->deskripsi }}</div>
+
+                            <div class="progress mb-2.5" style="height: 6px; background: #edf1f7; border-radius: 99px;">
+                                <div class="progress-bar" style="width: {{ $persen }}%; background: linear-gradient(90deg, #1ec967, #4ade80); border-radius: 99px;"></div>
+                            </div>
+
+                            <div class="row g-2 text-center mb-2">
+                                <div class="col-3">
+                                    <div class="p-1.5 rounded-3" style="background: #f0fdf4;">
+                                        <div style="font-size: 0.65rem; color: #64748b;">Masuk</div>
+                                        <div class="fw-bold text-emerald small">{{ $item->total_masuk }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-1.5 rounded-3" style="background: #eff6ff;">
+                                        <div style="font-size: 0.65rem; color: #64748b;">Keluar</div>
+                                        <div class="fw-bold small" style="color: #2563eb;">{{ $item->total_keluar }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-1.5 rounded-3" style="background: #f8fafd;">
+                                        <div style="font-size: 0.65rem; color: #64748b;">Total</div>
+                                        <div class="fw-bold text-navy small">{{ $item->total_surat }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-1.5 rounded-3" style="background: #f8fafd;">
+                                        <div style="font-size: 0.65rem; color: #64748b;">Lembar</div>
+                                        <div class="fw-bold text-secondary small">{{ $item->total_lembar }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if($item->total_surat > 0)
+                                <button class="btn btn-light btn-sm border w-100 mt-1 d-flex justify-content-between align-items-center px-3 py-1.5" type="button" data-bs-toggle="collapse" data-bs-target="#rincian-mob-{{ $item->id }}" aria-expanded="false" style="font-size: 0.77rem; border-radius: 9px;">
+                                    <span class="fw-semibold text-navy">Lihat Rincian ({{ $item->total_surat }} Berkas)</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </button>
+                            @endif
+                        </div>
+
+                        @if($item->total_surat > 0)
+                            <div class="collapse border-top" id="rincian-mob-{{ $item->id }}" style="background: #f8fafd; border-color: #e6ecf5 !important;">
+                                <div class="p-2.5 d-flex flex-column gap-2">
+                                    @foreach($item->surats as $surat)
+                                        <div class="bg-white rounded-3 border p-2.5" style="border-color: #e6ecf5 !important;">
+                                            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="d-inline-flex align-items-center justify-content-center fw-bold" style="min-width: 28px; height: 24px; padding: 0 7px; border-radius: 6px; background: #eef2ff; color: #3730a3; font-size: 0.74rem;">
+                                                        {{ $surat->no_berkas }}
+                                                    </span>
+                                                    <span class="text-muted" style="font-size: 0.74rem;">{{ $surat->tanggal_surat->format('d/m/Y') }}</span>
+                                                </div>
+                                                @if($surat->jenis_surat == 'Masuk')
+                                                    <span class="badge badge-masuk" style="font-size: 0.64rem; padding: 3px 7px;">MASUK</span>
+                                                @else
+                                                    <span class="badge badge-keluar" style="font-size: 0.64rem; padding: 3px 7px;">KELUAR</span>
+                                                @endif
+                                            </div>
+                                            <a href="{{ route('surats.show', $surat) }}" class="text-decoration-none text-navy fw-semibold small d-block mb-1" style="line-height: 1.38;">
+                                                {{ $surat->indeks_berkas }}
+                                            </a>
+                                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                                <span class="text-muted text-truncate" style="font-size: 0.73rem;">{{ $surat->pegawai->nama ?? '-' }}</span>
+                                                <a href="{{ route('surats.show', $surat) }}" class="small fw-semibold text-emerald text-decoration-none flex-shrink-0" style="font-size: 0.73rem;">Detail &rarr;</a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                    <a href="{{ route('surats.index', ['kode_klasifikasi_id' => $item->id]) }}" class="btn btn-sm btn-light border w-100 fw-semibold text-emerald" style="font-size: 0.75rem; border-radius: 8px;">
+                                        Buka di Agenda Surat &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                @empty
+                    <div class="text-center py-5 text-muted small bg-white rounded-4 border">
+                        <i class="bi bi-inbox fs-2 d-block mb-2 opacity-50"></i>
+                        Tidak ada data surat untuk kriteria rekap ini.
+                    </div>
+                @endforelse
+            </div>
         </div>
     </div>
 

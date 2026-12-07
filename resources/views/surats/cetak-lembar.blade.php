@@ -68,24 +68,13 @@
             margin-bottom: 14px;
         }
 
-        .kop h4 {
-            margin: 0;
-            font-size: 13px;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        .kop h3 {
-            margin: 2px 0;
-            font-size: 16px;
-            text-transform: uppercase;
-            font-weight: 800;
-        }
-
-        .kop p {
-            margin: 0;
-            font-size: 10px;
-            color: #475569;
+        .kop-surat-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: 82px;
+            width: auto;
+            object-fit: contain;
         }
 
         .title {
@@ -206,13 +195,7 @@
     </div>
 
     <div class="sheet">
-        <div class="kop">
-            <h4>Kementerian Kesehatan Republik Indonesia</h4>
-            <h3>Balai Kekarantinaan Kesehatan Kelas I Tarakan</h3>
-            <p>Jalan Kusuma Bangsa, Kota Tarakan, Kalimantan Utara</p>
-        </div>
-
-        <div class="title">
+        <div class="title" style="margin-top: 0;">
             LEMBAR DISPOSISI SURAT
         </div>
 

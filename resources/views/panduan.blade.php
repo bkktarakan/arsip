@@ -94,20 +94,21 @@
     </div>
 
     <!-- Master Classification Table Reference -->
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <div>
-                <h6 class="fw-bold mb-0 text-slate-800">
-                    <i class="bi bi-tags-fill text-emerald me-1"></i> Referensi Kode Klasifikasi Arsip Aktif
-                </h6>
-                <small class="text-muted">Kode pola klasifikasi yang telah terdaftar di sistem</small>
+    <div class="card border-0 card-accent-colorful kardus-surface-card">
+        <div class="card-body p-3 p-xl-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h6 class="fw-bold mb-0 text-navy">
+                        <i class="bi bi-tags-fill text-emerald me-1"></i> Referensi Kode Klasifikasi Arsip Aktif
+                    </h6>
+                    <small class="text-muted">Kode pola klasifikasi yang telah terdaftar di sistem</small>
+                </div>
+                <a href="{{ route('kode-klasifikasi.index') }}" class="btn btn-light btn-sm border" style="border-radius: 9px;">
+                    Kelola Kode Klasifikasi <i class="bi bi-chevron-right"></i>
+                </a>
             </div>
-            <a href="{{ route('kode-klasifikasi.index') }}" class="btn btn-light btn-sm">
-                Kelola Kode Klasifikasi <i class="bi bi-chevron-right"></i>
-            </a>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <div class="table-responsive kardus-table-shell mobile-card-table-wrap">
+                <table class="table table-hover align-middle mb-0 mobile-card-table" style="width: 100%;">
                 <thead>
                     <tr>
                         <th style="width: 140px;">Kode</th>
@@ -116,15 +117,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($kodeKlasifikasis as $kk)
+                    @forelse($kodeKlasifikasis as $kk)
                         <tr>
-                            <td>
-                                <span class="badge badge-navy px-2 py-1 fw-bold" style="font-family: var(--code-font);">
+                            <td data-label="Kode">
+                                <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; font-size: 0.75rem; font-weight: 700; padding: 4px 9px; border-radius: 7px;">
                                     {{ $kk->kode }}
                                 </span>
                             </td>
-                            <td class="fw-bold text-slate-800">{{ $kk->deskripsi }}</td>
-                            <td class="text-muted small">
+                            <td class="fw-semibold text-navy cell-primary-mobile">{{ $kk->deskripsi }}</td>
+                            <td class="text-muted small" data-label="Contoh">
                                 @if(str_contains($kk->kode, 'SR'))
                                     Pemeriksaan kapal laut, Port Health Clearance, sertifikat sanitasi kapal.
                                 @elseif(str_contains($kk->kode, 'KU'))
@@ -136,9 +137,16 @@
                                 @endif
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="3" class="text-center py-4 text-muted small cell-empty-mobile">
+                                Belum ada kode klasifikasi arsip terdaftar.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
-            </table>
+                </table>
+            </div>
         </div>
     </div>
 

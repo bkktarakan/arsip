@@ -763,10 +763,55 @@
             border-color: #ef4444;
         }
 
-        /* Colorful subtle table header & rainbow top/bottom accent */
+        /* Unified Modern Clean Table Header & Surface Shell */
+        .kardus-surface-card {
+            border-radius: 16px !important;
+            border: 1px solid #e6ecf5 !important;
+            box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.07) !important;
+            background: #ffffff;
+        }
+
+        .kardus-table-shell {
+            border: 1px solid #e6ecf5;
+            border-radius: 13px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            background: #ffffff;
+        }
+
+        @media (min-width: 992px) {
+            .kardus-table-fixed {
+                table-layout: fixed;
+                width: 100%;
+            }
+
+            .kardus-table-fixed th,
+            .kardus-table-fixed td {
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+            }
+        }
+
+        @media (min-width: 992px) and (max-width: 1279.98px) {
+            .kardus-table-shell .table thead th,
+            .kardus-table-shell .table tbody td {
+                padding-left: 0.62rem;
+                padding-right: 0.62rem;
+            }
+        }
+
+        .kardus-filter-bar {
+            background: #f8fafd;
+            border: 1px solid #e8eef6;
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
         .table-header-fresh thead tr:first-child th {
-            background: linear-gradient(90deg, #f0fdf4 0%, #eff6ff 52%, #f5f3ff 100%) !important;
-            border-bottom: 1px solid #dbeafe !important;
+            background: #f8fafd !important;
+            border-bottom: 1.5px solid #e6ecf5 !important;
+            color: #64748b !important;
         }
 
         .nomor-surat-pill {
@@ -848,36 +893,40 @@
             }
         }
 
-        /* Global Table Styling */
+        /* Global Unified Table Styling (Matches Modern Clean Theme) */
         .table {
-            border-color: var(--card-border);
+            border-color: #e6ecf5;
             color: var(--text-primary);
         }
 
         .table thead th {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            color: var(--royal-navy);
+            color: #64748b;
             background-color: #f8fafd;
-            border-bottom: 1px solid var(--card-border);
+            border-bottom: 1.5px solid #e6ecf5;
             vertical-align: middle;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            padding: 0.8rem 0.85rem;
         }
 
         .table tbody td {
             font-size: 0.83rem;
             vertical-align: middle;
-            border-color: #f0f3f8;
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
+            border-color: #f1f5f9;
+            padding: 0.82rem 0.85rem;
+            transition: background-color 0.14s ease;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom-color: transparent;
         }
 
         .table-hover > tbody > tr:hover > * {
-            --bs-table-bg-state: #f3fdf7;
-            background-color: #f3fdf7 !important;
+            --bs-table-bg-state: #f7fef9;
+            background-color: #f7fef9 !important;
         }
 
         /* ========================================== */
@@ -1595,6 +1644,327 @@
             from { transform: translateX(100%); }
             to { transform: translateX(0); }
         }
+
+        @keyframes kardusSlideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* ========================================== */
+        /* COMPREHENSIVE MOBILE RESPONSIVE SYSTEM     */
+        /* ========================================== */
+        .mobile-search-bar {
+            display: none;
+            background: #ffffff;
+            border-bottom: 1px solid #e6ecf5;
+            padding: 10px 14px;
+            position: sticky;
+            top: 60px;
+            z-index: 1015;
+            box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .mobile-search-bar.show {
+            display: block;
+        }
+
+        .mobile-topbar-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            padding: 0;
+            transition: background 0.15s ease;
+        }
+
+        .mobile-topbar-icon-btn:active {
+            background: #f1f5f9;
+        }
+
+        /* Native-Style Bottom Navigation Bar (< 992px) */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 991.98px) {
+            .app-sidebar {
+                width: min(276px, 82vw);
+                box-shadow: 12px 0 36px -8px rgba(15, 23, 42, 0.25);
+            }
+
+            .app-topbar {
+                position: sticky;
+                top: 0;
+                z-index: 1020;
+                height: 60px;
+                padding: 0 14px;
+                background: rgba(255, 255, 255, 0.94);
+                border-bottom: 1px solid #e8eef6;
+            }
+
+            .topbar-breadcrumbs .current-page {
+                font-size: 0.98rem;
+                max-width: 44vw;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                display: block;
+            }
+
+            .app-main {
+                padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .mobile-bottom-nav {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                align-items: center;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1025;
+                height: calc(64px + env(safe-area-inset-bottom, 0px));
+                padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid #e6ecf5;
+                box-shadow: 0 -6px 24px -10px rgba(15, 23, 42, 0.12);
+            }
+
+            .mobile-bottom-link {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                text-decoration: none;
+                color: #64748b;
+                font-size: 0.66rem;
+                font-weight: 600;
+                padding: 4px 2px;
+                border: 0;
+                background: transparent;
+                border-radius: 10px;
+                transition: color 0.15s ease;
+            }
+
+            .mobile-bottom-link i {
+                font-size: 1.18rem;
+                line-height: 1.1;
+            }
+
+            .mobile-bottom-link.active {
+                color: #16a34a;
+            }
+
+            .mobile-bottom-fab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                margin-top: -22px;
+            }
+
+            .mobile-bottom-fab-circle {
+                width: 48px;
+                height: 48px;
+                border-radius: 16px;
+                background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+                box-shadow: 0 8px 20px -4px rgba(22, 163, 74, 0.55);
+                border: 3px solid #ffffff;
+            }
+
+            .mobile-bottom-fab span {
+                font-size: 0.65rem;
+                font-weight: 700;
+                color: #15803d;
+                margin-top: 2px;
+            }
+
+            .kardus-toast-stack {
+                bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+                right: 12px;
+                left: 12px;
+                max-width: none;
+                width: auto;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .table-responsive {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .kardus-drawer-backdrop {
+                align-items: flex-end;
+            }
+
+            .kardus-drawer-panel {
+                max-width: 100%;
+                height: auto;
+                max-height: 88vh;
+                border-radius: 20px 20px 0 0;
+                animation: kardusSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .kardus-drawer-header {
+                border-radius: 20px 20px 0 0;
+                padding: 16px 18px;
+            }
+
+            .kardus-drawer-body {
+                padding: 16px 18px;
+            }
+
+            .kardus-drawer-footer {
+                padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Generic Mobile & Tablet Table-to-Card utility (< 992px) */
+        @media (max-width: 991.98px) {
+            .table-responsive {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .mobile-card-table-wrap {
+                overflow: visible !important;
+                border: 0 !important;
+                background: transparent !important;
+            }
+
+            .mobile-card-table {
+                display: block !important;
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+
+            .mobile-card-table colgroup,
+            .mobile-card-table thead {
+                display: none !important;
+            }
+
+            .mobile-card-table tbody {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 4px 0;
+                background: transparent;
+            }
+
+            .mobile-card-table tbody tr {
+                display: block;
+                background: #ffffff;
+                border: 1px solid #e6ecf5;
+                border-radius: 13px;
+                padding: 12px 14px;
+                box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.06);
+            }
+
+            .mobile-card-table tbody td {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 6px 0 !important;
+                border: 0 !important;
+                border-bottom: 1px dashed #f1f5f9 !important;
+                text-align: right !important;
+                width: 100% !important;
+            }
+
+            .mobile-card-table tbody td:last-child {
+                border-bottom: 0 !important;
+                padding-top: 10px !important;
+                padding-bottom: 2px !important;
+            }
+
+            .mobile-card-table tbody td[data-label]::before {
+                content: attr(data-label);
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: #94a3b8;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            .mobile-card-table tbody td.cell-hide-mobile {
+                display: none !important;
+            }
+
+            .mobile-card-table tbody td.cell-primary-mobile {
+                display: block !important;
+                text-align: left !important;
+                padding-top: 2px !important;
+                padding-bottom: 8px !important;
+                border-bottom: 1px solid #f1f5f9 !important;
+            }
+
+            .mobile-card-table tbody td.cell-primary-mobile::before {
+                display: none !important;
+            }
+
+            .mobile-card-table tbody td.cell-empty-mobile {
+                display: block !important;
+                text-align: center !important;
+                padding: 24px 12px !important;
+            }
+        }
+
+        /* Responsive key-value metadata table on narrow phones (< 576px) */
+        @media (max-width: 575.98px) {
+            .meta-kv-table,
+            .meta-kv-table tbody,
+            .meta-kv-table tr,
+            .meta-kv-table th,
+            .meta-kv-table td {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .meta-kv-table tr {
+                border-bottom: 1px solid #e6ecf5;
+            }
+
+            .meta-kv-table th {
+                border: 0 !important;
+                padding: 8px 12px 2px !important;
+                font-size: 0.72rem;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+
+            .meta-kv-table td {
+                border: 0 !important;
+                padding: 2px 12px 10px !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .jenis-toggle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
     @stack('styles')
 </head>
@@ -1606,6 +1976,12 @@
         <!-- CLEAN & COLORFUL SIDEBAR (REFERENCE MATCH) -->
         <!-- ========================================== -->
         <aside class="app-sidebar" id="appSidebar">
+            <div class="d-flex align-items-center justify-content-between d-lg-none px-3 pt-3 pb-1">
+                <span class="small fw-bold text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.08em; color: #94a3b8;">Menu Navigasi</span>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle d-inline-flex align-items-center justify-content-center" id="sidebarCloseBtn" style="width: 30px; height: 30px;" aria-label="Tutup Menu">
+                    <i class="bi bi-x-lg" style="font-size: 0.75rem;"></i>
+                </button>
+            </div>
             <a href="{{ route('dashboard') }}" class="sidebar-brand-box" title="KARDUS — Kelola Arsip, Dokumen, dan Urusan Surat">
                 <img src="{{ asset('images/logo-kardus.png') }}?v=2" alt="KARDUS - Kelola Arsip, Dokumen, dan Urusan Surat" class="sidebar-logo-full">
                 <img src="{{ asset('images/logo-kardus-icon.png') }}?v=2" alt="KARDUS" class="sidebar-logo-icon">
@@ -1681,15 +2057,9 @@
 
                         @if(auth()->user()->isAdmin())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('users.*') ? 'active-cyan' : '' }}" href="{{ route('users.index') }}" title="Akun Pengguna">
-                                <span class="nav-icon-box nav-icon-sky"><i class="bi bi-person-badge-fill"></i></span>
-                                <span>Akun Pengguna</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('pegawai.*') ? 'active-cyan' : '' }}" href="{{ route('pegawai.index') }}" title="Data Pegawai">
+                            <a class="nav-link {{ request()->routeIs('users.*', 'pegawai.*') ? 'active-cyan' : '' }}" href="{{ route('users.index') }}" title="Pegawai & Pengguna">
                                 <span class="nav-icon-box nav-icon-indigo"><i class="bi bi-people-fill"></i></span>
-                                <span>Data Pegawai</span>
+                                <span>Pegawai &amp; Pengguna</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -1708,10 +2078,10 @@
         <!-- MAIN CONTENT AREA -->
         <!-- ========================================== -->
         <div class="app-main">
-            <header class="app-topbar gap-3">
+            <header class="app-topbar gap-2 gap-md-3">
                 <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                    <button class="btn btn-link p-1 d-lg-none" id="sidebarToggle" type="button" aria-label="Toggle Sidebar" title="Buka / Tutup Sidebar" style="color: #111827;">
-                        <i class="bi bi-list fs-4"></i>
+                    <button class="mobile-topbar-icon-btn d-lg-none" id="sidebarToggle" type="button" aria-label="Toggle Sidebar" title="Buka Menu">
+                        <i class="bi bi-list fs-5"></i>
                     </button>
 
                     <div class="topbar-breadcrumbs">
@@ -1736,6 +2106,9 @@
 
                 <div class="d-flex align-items-center gap-2 flex-shrink-0">
                     @auth
+                    <button class="mobile-topbar-icon-btn d-md-none" id="mobileSearchToggle" type="button" aria-label="Cari Surat" title="Cari Surat">
+                        <i class="bi bi-search"></i>
+                    </button>
                     <div class="dropdown">
                         <button class="topbar-user-btn" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="topbar-user-avatar">
@@ -1783,6 +2156,19 @@
                 </div>
             </header>
 
+            @auth
+            <!-- Mobile Slide-Down Search Bar -->
+            <div class="mobile-search-bar d-md-none" id="mobileSearchBar">
+                <form action="{{ route('surats.index') }}" method="GET" class="d-flex align-items-center gap-2">
+                    <div class="position-relative flex-grow-1">
+                        <i class="bi bi-search position-absolute top-50 translate-middle-y text-muted" style="left: 12px; font-size: 0.85rem;"></i>
+                        <input type="text" name="search" id="mobileSearchInput" class="form-control form-control-sm" style="height: 38px; padding-left: 34px; border-radius: 10px; font-size: 0.88rem;" placeholder="Cari nomor, tanggal, kode, hal..." value="{{ request('search') }}">
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-navy px-3" style="height: 38px; border-radius: 10px;">Cari</button>
+                </form>
+            </div>
+            @endauth
+
             <main class="p-3 p-md-4 flex-grow-1">
                 @if (session('success'))
                     <div class="alert alert-dismissible fade show border d-flex align-items-center gap-2 mb-3 py-2.5 px-3" role="alert" style="background-color: #ffffff; border-color: var(--navy-200) !important; border-left: 4px solid var(--navy-900) !important; border-radius: 10px;">
@@ -1825,6 +2211,34 @@
             </footer>
         </div>
     </div>
+
+    @auth
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav d-lg-none" aria-label="Navigasi Utama Mobile">
+        <a href="{{ route('dashboard') }}" class="mobile-bottom-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <i class="bi bi-house-door{{ request()->routeIs('dashboard') ? '-fill' : '' }}"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="{{ route('surats.index') }}" class="mobile-bottom-link {{ request()->routeIs('surats.index', 'surats.show', 'surats.edit') ? 'active' : '' }}">
+            <i class="bi bi-file-earmark-text{{ request()->routeIs('surats.index', 'surats.show', 'surats.edit') ? '-fill' : '' }}"></i>
+            <span>Agenda</span>
+        </a>
+        <a href="{{ route('surats.create') }}" class="mobile-bottom-fab" aria-label="Input Agenda Surat">
+            <div class="mobile-bottom-fab-circle">
+                <i class="bi bi-plus-lg"></i>
+            </div>
+            <span>Catat</span>
+        </a>
+        <a href="{{ route('kode-klasifikasi.index') }}" class="mobile-bottom-link {{ request()->routeIs('kode-klasifikasi.*') ? 'active' : '' }}">
+            <i class="bi bi-folder{{ request()->routeIs('kode-klasifikasi.*') ? '-fill' : '' }}"></i>
+            <span>Klasifikasi</span>
+        </a>
+        <button type="button" class="mobile-bottom-link" id="mobileBottomMenuBtn" aria-label="Buka Menu Lainnya">
+            <i class="bi bi-grid"></i>
+            <span>Menu</span>
+        </button>
+    </nav>
+    @endauth
 
     <!-- Dialog Alert Nomor Surat Otomatis setelah Simpan -->
     @if (session('created_nomor_surat'))
@@ -1920,6 +2334,34 @@
             backdrop.addEventListener('click', () => {
                 sidebar.classList.remove('show');
                 backdrop.classList.remove('show');
+            });
+
+            const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+            if (sidebarCloseBtn) {
+                sidebarCloseBtn.addEventListener('click', () => {
+                    sidebar.classList.remove('show');
+                    backdrop.classList.remove('show');
+                });
+            }
+
+            const mobileBottomMenuBtn = document.getElementById('mobileBottomMenuBtn');
+            if (mobileBottomMenuBtn) {
+                mobileBottomMenuBtn.addEventListener('click', () => {
+                    sidebar.classList.add('show');
+                    backdrop.classList.add('show');
+                });
+            }
+        }
+
+        const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+        const mobileSearchBar = document.getElementById('mobileSearchBar');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        if (mobileSearchToggle && mobileSearchBar) {
+            mobileSearchToggle.addEventListener('click', () => {
+                mobileSearchBar.classList.toggle('show');
+                if (mobileSearchBar.classList.contains('show') && mobileSearchInput) {
+                    setTimeout(() => mobileSearchInput.focus(), 60);
+                }
             });
         }
 

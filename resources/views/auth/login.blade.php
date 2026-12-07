@@ -89,6 +89,21 @@
             overflow: hidden;
         }
 
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+            }
+            .login-card {
+                padding: 26px 20px 22px;
+                border-radius: 16px;
+            }
+            body::before,
+            body::after {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
         /* Fresh vibrant green bottom accent stripe like reference cards */
         .login-card::after {
             content: '';
