@@ -252,6 +252,10 @@ class SuratController extends Controller
 
         unset($validated['lampiran']);
 
+        if ($validated['jenis_surat'] === 'Keluar') {
+            $validated['tanggal_surat_diterima'] = null;
+        }
+
         // If logged in as Pegawai, physical location is managed by Petugas Arsip
         if (auth()->check() && !auth()->user()->canManageLokasiFisik()) {
             $validated['no_filing_cabinet'] = null;
@@ -372,6 +376,10 @@ class SuratController extends Controller
         ]);
 
         unset($validated['lampiran'], $validated['hapus_lampiran']);
+
+        if ($validated['jenis_surat'] === 'Keluar') {
+            $validated['tanggal_surat_diterima'] = null;
+        }
 
         // If logged in as Pegawai, preserve existing physical archive locations managed by Petugas Arsip
         if (auth()->check() && !auth()->user()->canManageLokasiFisik()) {

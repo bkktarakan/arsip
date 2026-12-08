@@ -208,9 +208,13 @@
             </tr>
             <tr>
                 <th>Tanggal Surat</th>
-                <td>{{ $surat->tanggal_surat->translatedFormat('d F Y') }}</td>
-                <th>Tgl Diterima</th>
-                <td>{{ $surat->tanggal_surat_diterima?->translatedFormat('d F Y') ?? '-' }}</td>
+                @if($surat->jenis_surat === 'Masuk')
+                    <td>{{ $surat->tanggal_surat->translatedFormat('d F Y') }}</td>
+                    <th>Tgl Diterima</th>
+                    <td>{{ $surat->tanggal_surat_diterima?->translatedFormat('d F Y') ?? '-' }}</td>
+                @else
+                    <td colspan="3">{{ $surat->tanggal_surat->translatedFormat('d F Y') }}</td>
+                @endif
             </tr>
             <tr>
                 <th>Wilayah Kerja</th>

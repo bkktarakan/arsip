@@ -60,20 +60,23 @@
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-body p-4">
                     <!-- Key Data Metrics Row -->
+                    @php $metricColClass = $surat->jenis_surat === 'Masuk' ? 'col-6 col-sm-3' : 'col-6 col-sm-4'; @endphp
                     <div class="row g-3 pb-3 mb-4 border-bottom">
-                        <div class="col-6 col-sm-3">
+                        <div class="{{ $metricColClass }}">
                             <span class="text-muted small d-block">Tanggal Surat</span>
                             <span class="fw-semibold text-slate-800">{{ $surat->tanggal_surat->format('d/m/Y') }}</span>
                         </div>
-                        <div class="col-6 col-sm-3">
+                        @if($surat->jenis_surat === 'Masuk')
+                        <div class="{{ $metricColClass }}">
                             <span class="text-muted small d-block">Tanggal Diterima</span>
                             <span class="fw-semibold text-slate-800">{{ $surat->tanggal_surat_diterima ? $surat->tanggal_surat_diterima->format('d/m/Y') : '-' }}</span>
                         </div>
-                        <div class="col-6 col-sm-3">
+                        @endif
+                        <div class="{{ $metricColClass }}">
                             <span class="text-muted small d-block">Jumlah Fisik</span>
                             <span class="fw-semibold text-slate-800">{{ $surat->jumlah_hal }} lembar</span>
                         </div>
-                        <div class="col-6 col-sm-3">
+                        <div class="{{ $metricColClass }}">
                             <span class="text-muted small d-block">Perkembangan</span>
                             <span class="fw-semibold text-slate-800">{{ $surat->tingkat_perkembangan }}</span>
                         </div>

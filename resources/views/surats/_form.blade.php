@@ -42,15 +42,24 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-6 col-md-4">
+                @php
+                    $isKeluar = $selectedJenis === 'Keluar';
+                    $tanggalDiterimaValue = old(
+                        'tanggal_surat_diterima',
+                        isset($surat) && $surat->tanggal_surat_diterima
+                            ? $surat->tanggal_surat_diterima->format('Y-m-d')
+                            : ($isKeluar ? '' : date('Y-m-d'))
+                    );
+                @endphp
+                <div id="tanggalSuratCol" class="{{ $isKeluar ? 'col-sm-6 col-md-6' : 'col-sm-6 col-md-4' }}">
                     <label class="form-label small fw-medium">Tanggal Surat <span class="text-danger">*</span></label>
                     <input type="date" name="tanggal_surat" class="form-control" value="{{ old('tanggal_surat', isset($surat) && $surat->tanggal_surat ? $surat->tanggal_surat->format('Y-m-d') : date('Y-m-d')) }}" required>
                 </div>
-                <div class="col-sm-6 col-md-4">
+                <div id="tanggalDiterimaCol" class="col-sm-6 col-md-4 {{ $isKeluar ? 'd-none' : '' }}">
                     <label class="form-label small fw-medium">Tanggal Diterima</label>
-                    <input type="date" name="tanggal_surat_diterima" class="form-control" value="{{ old('tanggal_surat_diterima', isset($surat) && $surat->tanggal_surat_diterima ? $surat->tanggal_surat_diterima->format('Y-m-d') : date('Y-m-d')) }}">
+                    <input type="date" id="tanggalSuratDiterimaInput" name="tanggal_surat_diterima" class="form-control" value="{{ $tanggalDiterimaValue }}" data-default-date="{{ date('Y-m-d') }}" {{ $isKeluar ? 'disabled' : '' }}>
                 </div>
-                <div class="col-sm-12 col-md-4">
+                <div id="sifatSuratCol" class="{{ $isKeluar ? 'col-sm-6 col-md-6' : 'col-sm-12 col-md-4' }}">
                     <label class="form-label small fw-medium">Sifat Surat <span class="text-danger">*</span></label>
                     <select name="sifat_surat" class="form-select" required>
                         @foreach(['Biasa', 'Terbatas', 'Rahasia', 'Sangat Rahasia'] as $ss)
@@ -212,3 +221,43 @@
 
     </div>
 </div>
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const jenisRadios = document.querySelectorAll('input[name="jenis_surat"]');
+        const tglSuratCol = document.getElementById('tanggalSuratCol');
+        const tglDiterimaCol = document.getElementById('tanggalDiterimaCol');
+        const tglDiterimaInput = document.getElementById('tanggalSuratDiterimaInput');
+        const sifatCol = document.getElementById('sifatSuratCol');
+
+        if (!jenisRadios.length || !tglDiterimaCol || !tglDiterimaInput) return;
+
+        function syncTanggalDiterimaField() {
+            const checked = document.querySelector('input[name="jenis_surat"]:checked');
+            const isKeluar = checked && checked.value === 'Keluar';
+
+            if (isKeluar) {
+                tglDiterimaCol.classList.add('d-none');
+                tglDiterimaInput.disabled = true;
+                if (tglSuratCol) tglSuratCol.className = 'col-sm-6 col-md-6';
+                if (sifatCol) sifatCol.className = 'col-sm-6 col-md-6';
+            } else {
+                tglDiterimaCol.classList.remove('d-none');
+                tglDiterimaInput.disabled = false;
+                if (!tglDiterimaInput.value && tglDiterimaInput.dataset.defaultDate) {
+                    tglDiterimaInput.value = tglDiterimaInput.dataset.defaultDate;
+                }
+                if (tglSuratCol) tglSuratCol.className = 'col-sm-6 col-md-4';
+                if (sifatCol) sifatCol.className = 'col-sm-12 col-md-4';
+            }
+        }
+
+        jenisRadios.forEach(function (radio) {
+            radio.addEventListener('change', syncTanggalDiterimaField);
+        });
+
+        syncTanggalDiterimaField();
+    });
+</script>
+@endpush
