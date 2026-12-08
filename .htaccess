@@ -1,0 +1,35 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct access to sensitive files
+<FilesMatch "^\.(env|git|htaccess|htpasswd)|^(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow ACME / SSL verification (Let's Encrypt on Hostinger)
+    RewriteRule ^\.well-known/ - [L]
+
+    # Block access to hidden dotfiles and directories (.env, .git, etc.)
+    RewriteRule (?:^|/)\. - [F,L]
+
+    # Block direct access to Laravel root config/CLI files
+    RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md)$ - [F,L,NC]
+
+    # Stop rewriting if already targeting public/
+    RewriteRule ^public(?:/|$) - [L]
+
+    # Route root URL directly to public/index.php (prevents 403 / trailing-slash redirects on LiteSpeed)
+    RewriteRule ^$ public/index.php [L]
+
+    # Forward all other requests to public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
